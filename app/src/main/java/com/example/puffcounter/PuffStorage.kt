@@ -9,7 +9,10 @@ class PuffStorage(context: Context) {
 
     init {
         if (!prefs.contains("abstinence_start")) {
-            prefs.edit().putLong("abstinence_start", System.currentTimeMillis()).apply()
+            val firstRecordedEvent = getEvents().firstOrNull()
+            prefs.edit()
+                .putLong("abstinence_start", firstRecordedEvent ?: System.currentTimeMillis())
+                .apply()
         }
     }
 
