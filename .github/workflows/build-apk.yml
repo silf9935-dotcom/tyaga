@@ -24,9 +24,11 @@ jobs:
         with:
           gradle-version: "8.9"
       - name: Restore persistent APK signing key
+        env:
+          PUFFCOUNTER_KEYSTORE_B64: ${{ secrets.PUFFCOUNTER_KEYSTORE_B64 }}
         run: |
           mkdir -p signing
-          echo "${{ secrets.PUFFCOUNTER_KEYSTORE_B64 }}" | base64 --decode > signing/puffcounter.keystore
+          echo "$PUFFCOUNTER_KEYSTORE_B64" | base64 --decode > signing/puffcounter.keystore
           if [ ! -s signing/puffcounter.keystore ]; then
             echo "Missing PUFFCOUNTER_KEYSTORE_B64 GitHub secret"
             exit 1
@@ -41,6 +43,8 @@ jobs:
           yes | sdkmanager --licenses
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - name: Build debug APK
+        env:
+          PUFFCOUNTER_KEY_PASSWORD: ${{ secrets.PUFFCOUNTER_KEY_PASSWORD }}
         run: gradle :app:assembleDebug --no-daemon
       - name: Upload APK
         uses: actions/upload-artifact@v4
