@@ -7,6 +7,12 @@ class PuffStorage(context: Context) {
     private val appContext = context.applicationContext
     private val prefs = appContext.getSharedPreferences("puff_counter", Context.MODE_PRIVATE)
 
+    init {
+        if (!prefs.contains("abstinence_start")) {
+            prefs.edit().putLong("abstinence_start", System.currentTimeMillis()).apply()
+        }
+    }
+
     fun getEvents(): List<Long> {
         val raw = prefs.getString("events", "[]") ?: "[]"
         return try {
@@ -16,6 +22,9 @@ class PuffStorage(context: Context) {
             emptyList()
         }
     }
+
+    fun getAbstinenceStart(): Long =
+        prefs.getLong("abstinence_start", System.currentTimeMillis())
 
     fun addEvent(timestamp: Long) {
         save(getEvents() + timestamp)
@@ -29,7 +38,10 @@ class PuffStorage(context: Context) {
     }
 
     fun clear() {
-        prefs.edit().remove("events").apply()
+        prefs.edit()
+            .remove("events")
+            .putLong("abstinence_start", System.currentTimeMillis())
+            .apply()
         PuffWidgetProvider.refreshAll(appContext)
     }
 
