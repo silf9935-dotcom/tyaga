@@ -19,9 +19,9 @@ android {
     signingConfigs {
         create("stableDebug") {
             storeFile = file("$rootDir/signing/puffcounter.keystore")
-            storePassword = "puffcounter-store"
+            storePassword = System.getenv("PUFFCOUNTER_KEY_PASSWORD") ?: ""
             keyAlias = "puffcounter"
-            keyPassword = "puffcounter-store"
+            keyPassword = System.getenv("PUFFCOUNTER_KEY_PASSWORD") ?: ""
         }
     }
 
