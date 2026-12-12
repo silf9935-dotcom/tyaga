@@ -26,11 +26,7 @@ jobs:
       - name: Restore persistent APK signing key
         run: |
           mkdir -p signing
-          echo "${{ secrets.PUFFCOUNTER_KEYSTORE_B64 }}" | base64 --decode > signing/puffcounter.keystore
-          if [ ! -s signing/puffcounter.keystore ]; then
-            echo "Missing PUFFCOUNTER_KEYSTORE_B64 GitHub secret"
-            exit 1
-          fi
+          base64 --decode signing/puffcounter.keystore.b64 > signing/puffcounter.keystore
       - name: Configure Android SDK
         run: |
           echo "ANDROID_HOME=$ANDROID_HOME"
