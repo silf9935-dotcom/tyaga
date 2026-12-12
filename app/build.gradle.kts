@@ -21,7 +21,7 @@ android {
             storeFile = file("$rootDir/signing/puffcounter.keystore")
             storePassword = "puffcounter-store"
             keyAlias = "puffcounter"
-            keyPassword = "puffcounter-key"
+            keyPassword = "puffcounter-store"
         }
     }
 
